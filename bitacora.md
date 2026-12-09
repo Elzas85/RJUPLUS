@@ -9,6 +9,90 @@ Reglas de este archivo:
 - Los archivos originales se conservan sin cambios en la subcarpeta `bitacoras-por-version`.
 - Al unificar se omitieron los párrafos que repetían, idénticos, el texto de una versión anterior (0 caracteres de 14.048); el texto completo de cada versión sigue en su archivo original.
 
+## Versión 0.3.2 (27/11/2026), en curso
+
+Copia de trabajo sin publicar: `en-curso/rju-plus.user.js`. La versión vigente sigue siendo `rju-plus.user.js` (beta 0.3.1), que no se modificó.
+
+### 1. Motivo
+
+Decisión del autor del 27/11/2026: las aplicaciones de Lex+ se destinan a la venta y sus pantallas deben tener la redacción de un software profesional, con registro impersonal y sin tratamiento. Se aplicaron `GUIA-DE-ESTILO-PANTALLAS.md`, `Informes y revisiones/redaccion-pantallas/GLOSARIO-APROBADO.md` y los cambios sin duda de los informes `rju-parte-1.md` y `rju-parte-2.md` de la misma carpeta.
+
+### 2. Archivos
+
+| Archivo | md5 |
+|---|---|
+| `rju-plus.user.js` (0.3.1, vigente), antes y después del trabajo | `7ce7fb356de4af3bc296784c619c6244` |
+| `en-curso/rju-plus.user.js` (0.3.2, en curso) | `99fad95297b228eafe0be9394ce3614f` |
+
+Antes de este trabajo no existía carpeta `en-curso` ni copia sin publicar de RJU+; la copia se tomó de la versión vigente.
+
+### 3. Cambios de texto (14)
+
+| Ubicación | Texto anterior | Texto nuevo |
+|---|---|---|
+| `ERRORES_DEL_NAVEGADOR` | no se cargó la biblioteca que arma el PDF; recargá la página | no se cargó la biblioteca que arma el PDF; se debe recargar la página |
+| `ERRORES_DEL_NAVEGADOR` | Chrome no permitió abrir el cuadro para elegir dónde guardar; volvé a hacer clic | Chrome no permitió abrir el cuadro para elegir dónde guardar; se debe hacer clic nuevamente |
+| `armarPdf` | Esperando que carguen las páginas... | En espera de la carga de las páginas... |
+| `pedirDestino` | este navegador no permite elegir dónde guardar; usá Chrome actualizado | este navegador no permite elegir dónde guardar; se requiere Chrome actualizado |
+| `aclaracionDeDatos` | (la fila marcada no coincide con la del clic: nombre genérico) | (la fila marcada no coincide con la fila en la que se hizo clic: nombre genérico) |
+| `registrarGuardado` | Guardada: (nombre)(aclaración) | Ficha guardada: (nombre)(aclaración). |
+| `registrarFalla` | No se pudo bajar la ficha: (motivo). | No se pudo descargar la ficha: (motivo). |
+| `prepararFicha` | PDF listo: elegí dónde guardar (nombre)(aclaración). | PDF armado: (nombre)(aclaración). Falta elegir dónde guardarlo. |
+| `guardarPendiente` | Guardado cancelado. El PDF sigue listo para guardar. | Guardado cancelado. El PDF armado sigue disponible para guardar. |
+| `sinFicha` y `construirPanel` (2 lugares) | Esperando que abras una ficha. | En espera de que se abra una ficha. |
+| `crearBarra`, leyenda de cerrar | Cerrar: RJU+ deja de preparar fichas solo hasta recargar la página | Cerrar: RJU+ deja de preparar fichas automáticamente hasta recargar la página |
+| `crearOpcionAuto` | Preparar sola al abrir la ficha | Preparar automáticamente al abrir la ficha |
+| `crearCuerpo`, botón principal | Bajar ficha en PDF | Descargar ficha en PDF |
+
+En la leyenda de cerrar solo se reemplazó "solo" por "automáticamente"; la forma de la leyenda (infinitivo o tercera persona) queda pendiente de decisión del autor.
+
+Cambios de versión: `@version` 0.3.2, `APP.version` "beta 0.3.2" y una nota en el comentario de cabecera. Se actualizó además un comentario interno que citaba el nombre anterior del botón. No se modificaron la lógica, las claves, los selectores, `@name` ni `@namespace`.
+
+### 4. Puntos no aplicados
+
+Constan en `cambios-pendientes.md`, apartado "Revisión de la redacción de las pantallas (27/11/2026)".
+
+### 5. Verificación
+
+- `node --check`: sin errores.
+- ESLint con `pruebas/eslint.config.js`: sin errores ni advertencias.
+- Banco `pruebas/banco.js`, ejecutado en el contenedor de la nube sobre una copia de cada archivo: versión vigente 0.3.1, 47 en verde y 0 fallas; copia en curso 0.3.2, 47 en verde y 0 fallas. El banco no consulta ninguno de los textos modificados.
+- Recorrido de todos los literales del programa con acorn: sin voseo, sin secuencias \uXXXX y sin rayas.
+- Pendiente: la comprobación en el RJU real.
+
+---
+
+### 6. Decisiones de redacción aprobadas por el autor (27/11/2026)
+
+Se aplicaron sobre la misma copia en curso (0.3.2), sin subversión nueva, las opciones recomendadas de `Informes y revisiones/redaccion-pantallas/DECISIONES-PENDIENTES.md` y `GLOSARIO-UNIFICADO.md`, aprobadas en `Informes y revisiones/interfaz-pantallas/DECISIONES-APROBADAS.md`. La copia anterior quedó en `en-curso/rju-plus.user.js.antes-decisiones`.
+
+| Archivo | md5 |
+|---|---|
+| `en-curso/rju-plus.user.js.antes-decisiones` (0.3.2 antes de las decisiones) | `99fad95297b228eafe0be9394ce3614f` |
+| `en-curso/rju-plus.user.js` (0.3.2 con las decisiones) | `eeaf3d3bd01eaf339052a87aa53667bb` |
+| `rju-plus.user.js` (0.3.1, vigente) | sin cambios |
+
+Cambios (12 textos y una nota en el comentario de cabecera):
+
+| Decisión | Texto anterior | Texto nuevo |
+|---|---|---|
+| Punto 26 (a): se conserva `@name` y cambia la descripción | `@description` "Baja en PDF la ficha …, armada con las mismas imágenes que se ven en pantalla … Puede preparar la ficha sola apenas se abre; cada descarga pregunta dónde guardarse …" | "Descarga en PDF la ficha …, generada con las mismas imágenes que se muestran en pantalla … Puede preparar la ficha automáticamente al abrirse; cada descarga solicita la ubicación del archivo …" |
+| Punto 26 (a): nombre visible | `APP.nombre` "RJU+ - Bajar ficha del Registro de Juicios Universales" | "RJU+ · Descargar ficha del Registro de Juicios Universales" |
+| Glosario, "Preparar un archivo" | no se cargó la biblioteca que arma el PDF | no se cargó la biblioteca que genera el PDF |
+| Glosario, "Preparar un archivo" | no alcanzó la memoria para armar el PDF | no alcanzó la memoria para generar el PDF |
+| Puntos suspensivos | En espera de la carga de las páginas... | En espera de la carga de las páginas… |
+| Puntos suspensivos y "Generar" | Armando página N de M... | Generando la página N de M… |
+| Glosario, "Preparar un archivo" | No se pudo armar el PDF: | No se pudo generar el PDF: |
+| Glosario, "Estado terminado" | PDF armado: … | PDF generado: … |
+| Glosario, "Estado terminado" | Guardado cancelado. El PDF armado sigue disponible para guardar. | Guardado cancelado. El PDF generado sigue disponible para guardar. |
+| Punto 7 (a) y glosario, "Leyenda de minimizar" | Minimizar | Minimiza el panel |
+| Punto 7 (a) | Maximizar o restaurar | Maximiza o restaura el panel |
+| Punto 7 (a) | Cerrar: RJU+ deja de preparar fichas automáticamente hasta recargar la página | Cierra el panel y suspende la preparación automática hasta recargar la página |
+
+Sin cambio, por estar ya resueltos o por decisión: "hacer clic" (ya en uso), `@name` y `@namespace`, el pie con versión, autor y licencia (sección "Para la venta", pendiente del autor), la entidad `&#8211;` del botón de minimizar (ícono funcional, punto 9 (a)) y las funciones internas `bajarFicha` y `armarPdf`.
+
+Verificación: `node --check` sin errores; `pruebas/banco.js` (sin modificar) con la copia anterior y con la nueva, 47 en verde y 0 en rojo en los dos casos (contenedor de la nube, Chromium de Playwright); recorrido de los literales sin voseo, sin primera persona, sin "..." y sin rayas; selectores, claves, `@name` y `@namespace` idénticos; sin secuencias \uXXXX nuevas.
+
 ## Versión 0.3.1 (04/11/2026)
 
 Archivo original: `bitacora-2026-11-04-0.3.1.md`
